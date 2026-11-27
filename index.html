@@ -7,14 +7,10 @@
 <meta name="description" content="Francesco Baglivo – Vicepresidente Vicario SIIAM, Vicepresidente EUPHA DHAI">
 <meta name="theme-color" content="#061634">
 <meta name="color-scheme" content="dark">
-<link rel="preload" href="fonts/fira-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23061634'/><g fill='none' stroke='%236fa0ff' stroke-width='2.5'><circle cx='32' cy='32' r='22'/><circle cx='32' cy='32' r='14'/></g><circle cx='32' cy='32' r='6' fill='%23fff'/></svg>">
 <style>
-  @font-face { font-family: "Fira"; src: url(fonts/fira-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Fira"; src: url(fonts/fira-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
-  @font-face { font-family: "Fira"; src: url(fonts/fira-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-  @font-face { font-family: "Fira"; src: url(fonts/fira-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Manrope"; src: url(fonts/manrope.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
 
   :root {
     --bg: #061634;
@@ -33,7 +29,7 @@
   body {
     min-height: 100vh; min-height: 100svh;
     background: var(--bg); color: var(--text);
-    font-family: "Fira", "Fira Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
     display: flex; justify-content: center;
   }
@@ -43,34 +39,27 @@
     .page { border-radius: 24px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
   }
 
-  /* ===== Banner ===== */
-  .hero {
-    position: relative; overflow: hidden; height: 196px;
-    padding: max(28px, calc(env(safe-area-inset-top) + 14px)) 24px 0;
-    background: radial-gradient(120% 140% at 82% 40%, #0c2d6e 0%, var(--bg-hero) 45%, #05142f 100%);
+  /* ===== Testata: linee di livello che partono dalla foto ===== */
+  .top { position: relative; text-align: center; padding: max(46px, calc(env(safe-area-inset-top) + 26px)) 24px 0; }
+  .topo {
+    position: absolute; top: 0; left: 0; width: 100%; height: 330px; pointer-events: none;
+    -webkit-mask-image: linear-gradient(#000 38%, rgba(0,0,0,.25) 62%, transparent 85%); mask-image: linear-gradient(#000 38%, rgba(0,0,0,.25) 62%, transparent 85%);
   }
-  .topo { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .topo path { fill: none; stroke: #4b8cff; stroke-width: .8; vector-effect: non-scaling-stroke; }
-  .topo .core { stroke: #dbe8ff; stroke-width: 1.1; filter: drop-shadow(0 0 3px rgba(140,185,255,.9)); }
-  .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 60px; background: linear-gradient(transparent, var(--bg)); }
-  .hero-text { position: relative; z-index: 1; }
-  .eyebrow { font-size: .78rem; font-weight: 500; letter-spacing: .22em; color: var(--eyebrow); }
-  .bar { width: 44px; height: 2px; background: var(--gold); margin: 9px 0 10px; }
-  .tagline { font-size: 1.6rem; font-weight: 800; line-height: 1.08; letter-spacing: -.01em; }
-
-  /* ===== Identità ===== */
-  .id { position: relative; z-index: 2; padding: 0 24px; margin-top: -52px; }
+  .topo path { fill: none; stroke: #5a90f2; stroke-width: .9; vector-effect: non-scaling-stroke; }
+  .topo .core { stroke: #cfe0ff; }
+  .glow { position: absolute; left: 50%; top: 20px; width: 300px; height: 300px; transform: translateX(-50%); pointer-events: none;
+          background: radial-gradient(circle, rgba(63,120,255,.28), transparent 65%); }
   .avatar {
-    width: 104px; height: 104px; border-radius: 50%; padding: 3px;
-    background: linear-gradient(145deg, #8fb4ff, #2b5fd0 60%, var(--gold));
-    box-shadow: 0 12px 30px rgba(0,0,0,.45);
+    position: relative; width: 120px; height: 120px; margin: 0 auto; border-radius: 50%; padding: 3px;
+    background: conic-gradient(from 200deg, var(--gold), #f6dca0, var(--gold) 40%, #7aa6ff 60%, var(--gold));
+    box-shadow: 0 14px 36px rgba(0,0,0,.5);
   }
   .avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--bg); background: #ccd; }
-  h1 { font-size: 1.9rem; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; margin-top: 12px; }
-  .creds { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+  h1 { position: relative; font-size: 1.85rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin-top: 18px; }
+  .creds { position: relative; color: var(--muted); font-size: .95rem; margin-top: 6px; }
 
   /* ===== Ruoli ===== */
-  .roles { list-style: none; padding: 0; margin: 18px 24px 0; display: grid; gap: 8px; }
+  .roles { list-style: none; padding: 0; margin: 22px 24px 0; position: relative; display: grid; gap: 8px; }
   .role {
     display: flex; align-items: center; gap: 13px; padding: 11px 12px;
     background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
@@ -140,29 +129,21 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   @media (max-width: 360px) {
-    .hero, .id, .actions { padding-left: 18px; padding-right: 18px; }
+    .top, .actions { padding-left: 18px; padding-right: 18px; }
     .roles, .info { margin-left: 18px; margin-right: 18px; }
-    .tagline { font-size: 1.55rem; }
-    h1 { font-size: 1.8rem; }
+    h1 { font-size: 1.7rem; }
   }
 </style>
 </head>
 <body>
   <main class="page">
-    <header class="hero">
-      <svg class="topo" id="topo" viewBox="0 0 400 236" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-      <div class="hero-text">
-        <p class="eyebrow">AI IN MEDICINE</p>
-        <div class="bar"></div>
-        <p class="tagline">Stop talking.<br>Start doing.</p>
-      </div>
-    </header>
-
-    <section class="id">
+    <header class="top">
+      <div class="glow" aria-hidden="true"></div>
+      <svg class="topo" id="topo" viewBox="0 0 400 330" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
       <div class="avatar"><img src="img/francesco.jpg" alt="Foto di Francesco Baglivo" width="226" height="226"></div>
       <h1>Francesco Baglivo</h1>
       <p class="creds">MD, specialista in Sanità Pubblica · PhDc</p>
-    </section>
+    </header>
 
     <ul class="roles">
       <li class="role">
@@ -247,16 +228,16 @@
         }
         return "M" + pts.join("L") + "Z";
       }
-      function field(cx, cy, count, step, o, core) {
+      function field(cx, cy, count, step, o, core, start) {
         for (var k = 1; k <= count; k++) {
           var p = document.createElementNS(ns, "path");
-          p.setAttribute("d", ring(cx, cy, k * step, k, o));
+          p.setAttribute("d", ring(cx, cy, (k + start) * step, k + 2, o));
           if (k <= core) p.setAttribute("class", "core");
-          p.setAttribute("stroke-opacity", (k <= core ? 1 - k * .08 : Math.max(.1, .75 - k * .024)).toFixed(2));
+          p.setAttribute("stroke-opacity", Math.max(.15, .7 - k * .04).toFixed(2));
           svg.appendChild(p);
         }
       }
-      field(320, 84, 34, 9, { a1: .12, a2: .07, lobe: .6, dir: 2.7, sx: 1.08 }, 5);
+      field(200, 109, 16, 14, { a1: .16, a2: .11, lobe: .45, dir: 3.5, sx: 1.18 }, 0, 4);
     })();
 
     // Barra fissa: compare solo quando il pulsante principale non è visibile
@@ -268,7 +249,7 @@
     }
 
     document.getElementById("share").addEventListener("click", function () {
-      var data = { title: "Francesco Baglivo", text: "Francesco Baglivo – AI in Medicine", url: location.href };
+      var data = { title: "Francesco Baglivo", text: "Francesco Baglivo – SIIAM · EUPHA DHAI", url: location.href };
       if (navigator.share) { navigator.share(data).catch(function () {}); return; }
       if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () {
         var t = document.getElementById("toast"); t.classList.add("show");
