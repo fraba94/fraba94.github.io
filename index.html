@@ -2,40 +2,251 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Francesco Baglivo – Contatto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Francesco Baglivo</title>
+<meta name="description" content="Francesco Baglivo – SIIAM, Società Italiana di Intelligenza Artificiale in Medicina">
+<meta name="theme-color" content="#0a0f24">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2300d4ff'/><stop offset='1' stop-color='%237c3aed'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><text x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'>FB</text></svg>">
 <style>
-  :root { --bg:#f5f7fa; --card:#fff; --text:#14213d; --muted:#5c677d; --accent:#0b5fff; --accent-text:#fff; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0e1116; --card:#181c24; --text:#f0f3f8; --muted:#9aa5b8; --accent:#4c8dff; --accent-text:#0e1116; }
+  :root {
+    --bg: #070b1d;
+    --card: rgba(255,255,255,.06);
+    --card-border: rgba(255,255,255,.12);
+    --text: #f2f5ff;
+    --muted: #a3acc9;
+    --row: rgba(255,255,255,.05);
+    --row-hover: rgba(255,255,255,.1);
+    --c1: #00d4ff;
+    --c2: #7c3aed;
+    --c3: #ff3d8b;
+    --shadow: 0 20px 60px rgba(0,0,0,.45);
   }
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-         padding:16px; background:var(--bg); color:var(--text);
-         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-  .card { width:100%; max-width:380px; background:var(--card); border-radius:20px; padding:32px 24px;
-          text-align:center; box-shadow:0 4px 24px rgba(0,0,0,.08); }
-  h1 { margin:0 0 4px; font-size:1.6rem; }
-  .org { margin:0 0 24px; color:var(--muted); font-size:.95rem; line-height:1.4; }
-  .btn { display:block; width:100%; padding:16px; border-radius:12px; background:var(--accent);
-         color:var(--accent-text); font-size:1.05rem; font-weight:600; text-decoration:none; }
-  .info { margin:24px 0 0; padding:0; list-style:none; text-align:left; font-size:.95rem; }
-  .info li { padding:10px 0; border-top:1px solid rgba(128,128,128,.2); }
-  .info a { color:var(--text); text-decoration:none; }
-  .hint { margin:16px 0 0; color:var(--muted); font-size:.8rem; }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #eef2ff;
+      --card: rgba(255,255,255,.65);
+      --card-border: rgba(255,255,255,.9);
+      --text: #0d1430;
+      --muted: #55608a;
+      --row: rgba(13,20,48,.04);
+      --row-hover: rgba(13,20,48,.08);
+      --shadow: 0 20px 60px rgba(60,70,140,.18);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body {
+    min-height: 100vh; display: grid; place-items: center;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+    background: var(--bg); color: var(--text); overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sfondo: blob sfumati animati + rete neurale */
+  .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .blob { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(70px); opacity: .45; }
+  .b1 { background: var(--c1); top: -25vmax; left: -20vmax; animation: float1 18s ease-in-out infinite; }
+  .b2 { background: var(--c2); bottom: -30vmax; right: -20vmax; animation: float2 22s ease-in-out infinite; }
+  .b3 { background: var(--c3); top: 40%; left: 50%; width: 35vmax; height: 35vmax; opacity: .22; animation: float3 26s ease-in-out infinite; }
+  @keyframes float1 { 50% { transform: translate(12vmax, 10vmax) scale(1.1); } }
+  @keyframes float2 { 50% { transform: translate(-10vmax, -12vmax) scale(1.15); } }
+  @keyframes float3 { 50% { transform: translate(-30vmax, -20vmax) scale(.9); } }
+  .net { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .35; }
+  .net line { stroke: var(--text); stroke-opacity: .25; stroke-width: .6; }
+  .net circle { fill: var(--c1); animation: pulse 4s ease-in-out infinite; }
+  .net circle:nth-child(3n) { fill: var(--c2); animation-delay: 1.3s; }
+  .net circle:nth-child(3n+1) { animation-delay: 2.6s; }
+  @keyframes pulse { 50% { opacity: .25; } }
+
+  /* Card */
+  .card {
+    position: relative; z-index: 1; width: 100%; max-width: 400px;
+    padding: 36px 24px 24px; border-radius: 28px; text-align: center;
+    background: var(--card); border: 1px solid var(--card-border);
+    backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%);
+    box-shadow: var(--shadow);
+    animation: rise .8s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+
+  .avatar { position: relative; width: 112px; height: 112px; margin: 0 auto 20px; }
+  .avatar::before {
+    content: ""; position: absolute; inset: -4px; border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--c1), var(--c2), var(--c3), var(--c1));
+    animation: spin 6s linear infinite;
+  }
+  .avatar span {
+    position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center;
+    background: var(--bg); font-size: 2.4rem; font-weight: 800; letter-spacing: -.02em;
+  }
+  .avatar span b {
+    background: linear-gradient(135deg, var(--c1), var(--c2) 60%, var(--c3));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; margin: 12px 0 6px;
+    padding: 6px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+    background: linear-gradient(135deg, rgba(0,212,255,.18), rgba(124,58,237,.18));
+    border: 1px solid rgba(124,58,237,.35);
+  }
+  .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--c1); box-shadow: 0 0 10px var(--c1); }
+  .org { color: var(--muted); font-size: .92rem; line-height: 1.45; margin-bottom: 26px; }
+
+  /* Pulsanti */
+  .actions { display: grid; gap: 10px; }
+  .actions.two { grid-template-columns: 1fr 1fr; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px 16px; border-radius: 16px; font-size: 1rem; font-weight: 700;
+    text-decoration: none; color: #fff; border: 0; cursor: pointer; font-family: inherit;
+    transition: transform .15s ease, box-shadow .2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    box-shadow: 0 10px 30px rgba(124,58,237,.45);
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+    transform: skewX(-20deg); animation: shine 3.5s ease-in-out infinite;
+  }
+  @keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+  .btn-linkedin { background: #0a66c2; box-shadow: 0 10px 30px rgba(10,102,194,.35); }
+  .btn-ghost { background: var(--row); color: var(--text); border: 1px solid var(--card-border); }
+
+  /* Righe contatto */
+  .info { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; text-align: left; }
+  .info a {
+    display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px;
+    background: var(--row); color: var(--text); text-decoration: none; font-size: .95rem;
+    transition: background .2s ease, transform .15s ease;
+  }
+  .info a:hover { background: var(--row-hover); }
+  .info a:active { transform: scale(.98); }
+  .ico {
+    width: 38px; height: 38px; flex: none; border-radius: 11px; display: grid; place-items: center;
+    background: linear-gradient(135deg, rgba(0,212,255,.2), rgba(124,58,237,.2));
+  }
+  .ico svg { width: 18px; height: 18px; stroke: var(--c1); }
+  @media (prefers-color-scheme: light) { .ico svg { stroke: var(--c2); } }
+  .info small { display: block; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 1px; }
+  .info .txt { min-width: 0; overflow-wrap: anywhere; }
+  .chev { margin-left: auto; opacity: .35; width: 16px; height: 16px; stroke: var(--text); flex: none; }
+
+  .foot { margin-top: 22px; color: var(--muted); font-size: .75rem; }
+  .toast {
+    position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 2;
+    transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+    padding: 10px 18px; border-radius: 999px; background: var(--text); color: var(--bg);
+    font-size: .88rem; font-weight: 600; transition: all .3s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <svg class="net" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+      <g>
+        <line x1="40" y1="90" x2="140" y2="160"/><line x1="140" y1="160" x2="260" y2="110"/>
+        <line x1="260" y1="110" x2="360" y2="190"/><line x1="140" y1="160" x2="200" y2="270"/>
+        <line x1="260" y1="110" x2="200" y2="270"/><line x1="360" y1="190" x2="320" y2="320"/>
+        <line x1="200" y1="270" x2="320" y2="320"/><line x1="40" y1="90" x2="60" y2="260"/>
+        <line x1="60" y1="260" x2="200" y2="270"/><line x1="60" y1="560" x2="150" y2="620"/>
+        <line x1="150" y1="620" x2="270" y2="580"/><line x1="270" y1="580" x2="370" y2="660"/>
+        <line x1="150" y1="620" x2="220" y2="730"/><line x1="270" y1="580" x2="220" y2="730"/>
+        <line x1="30" y1="700" x2="150" y2="620"/><line x1="370" y1="660" x2="330" y2="760"/>
+        <line x1="220" y1="730" x2="330" y2="760"/>
+      </g>
+      <g>
+        <circle cx="40" cy="90" r="3"/><circle cx="140" cy="160" r="4"/><circle cx="260" cy="110" r="3"/>
+        <circle cx="360" cy="190" r="4"/><circle cx="200" cy="270" r="3.5"/><circle cx="320" cy="320" r="3"/>
+        <circle cx="60" cy="260" r="3"/><circle cx="60" cy="560" r="3"/><circle cx="150" cy="620" r="4"/>
+        <circle cx="270" cy="580" r="3"/><circle cx="370" cy="660" r="3.5"/><circle cx="220" cy="730" r="3"/>
+        <circle cx="30" cy="700" r="3"/><circle cx="330" cy="760" r="3"/>
+      </g>
+    </svg>
+  </div>
+
   <main class="card">
+    <div class="avatar"><span><b>FB</b></span></div>
     <h1>Francesco Baglivo</h1>
-    <p class="org">SIIAM – Società Italiana di Intelligenza Artificiale in Medicina</p>
-    <a class="btn" href="francesco-baglivo.vcf">Salva contatto</a>
+    <div class="badge"><i></i>SIIAM</div>
+    <p class="org">Società Italiana di Intelligenza Artificiale in Medicina</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="francesco-baglivo.vcf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+        Salva contatto
+      </a>
+      <div class="actions two">
+        <a class="btn btn-linkedin" id="linkedin" href="#" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <button class="btn btn-ghost" id="share" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          Condividi
+        </button>
+      </div>
+    </div>
+
     <ul class="info">
-      <li><a href="tel:+393288348649">+39 328 834 8649</a></li>
-      <li><a href="mailto:francesco.baglivo@siiam.it">francesco.baglivo@siiam.it</a></li>
-      <li><a href="https://www.siiam.it">www.siiam.it</a></li>
+      <li><a href="tel:+393288348649">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <span class="txt"><small>Telefono</small>+39 328 834 8649</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+      </a></li>
+      <li><a href="mailto:francesco.baglivo@siiam.it">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+        <span class="txt"><small>Email</small>francesco.baglivo@siiam.it</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+      </a></li>
+      <li><a href="https://www.siiam.it" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+        <span class="txt"><small>Sito web</small>www.siiam.it</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+      </a></li>
     </ul>
-    <p class="hint">Tocca "Salva contatto" per aggiungerlo alla rubrica.</p>
+
+    <p class="foot">Tocca "Salva contatto" per aggiungermi in rubrica</p>
   </main>
+
+  <div class="toast" id="toast">Link copiato</div>
+
+  <script>
+    // Incolla qui l'URL del profilo LinkedIn: il pulsante appare solo se è valorizzato.
+    var LINKEDIN_URL = "";
+    var li = document.getElementById("linkedin");
+    var actions = li.parentNode;
+    if (LINKEDIN_URL) { li.href = LINKEDIN_URL; li.hidden = false; }
+    else { actions.classList.remove("two"); }
+
+    document.getElementById("share").addEventListener("click", function () {
+      var data = { title: "Francesco Baglivo", text: "Francesco Baglivo – SIIAM", url: location.href };
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      var done = function () {
+        var t = document.getElementById("toast");
+        t.classList.add("show");
+        setTimeout(function () { t.classList.remove("show"); }, 1800);
+      };
+      if (navigator.clipboard) { navigator.clipboard.writeText(location.href).then(done, function () {}); }
+    });
+  </script>
 </body>
 </html>
