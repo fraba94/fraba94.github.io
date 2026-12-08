@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carta NFC SIIAM</title>
-<meta name="description" content="Come programmare una carta NFC come biglietto da visita: guida per i partecipanti al 4° Annual Meeting SIIAM.">
+<meta name="claude:search" content="Guida per trasformare una carta NFC bianca in un biglietto da visita digitale: cosa scrivere, come scriverlo con un'app gratuita, come provarlo su iPhone e Android. Una seconda parte tecnica spiega induzione a 13,56 MHz, standard ISO 14443 e NFC Forum, mappa di memoria del chip NTAG215, struttura dei record NDEF con un codificatore interattivo, sicurezza e privacy. Pagina mobile in blu navy.">
+<meta name="description" content="Come programmare una carta NFC come biglietto da visita, e come funziona la tecnologia: guida per i partecipanti al 4° Annual Meeting SIIAM.">
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Guida passo passo per trasformare una carta NFC bianca in un biglietto da visita digitale: scegliere il link, scriverlo sulla carta con un'app gratuita, provarlo su iPhone e Android. Include prompt pronti da copiare per creare la scheda contatto con un assistente AI e una sezione per risolvere i problemi più comuni. Pagina mobile in blu navy con illustrazione di carta e telefono.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* VOICE: sobria, pratica, da congresso medico; frasi brevi, imperativo gentile.
-   IDEA: il foglietto di istruzioni che accompagna un dispositivo, ma in stile SIIAM.
-   PICTURE: la carta NFC con lo sticker navy e un telefono che la legge, onde in mezzo.
-   COLOUR and TYPE: navy SIIAM #1B365D, bianco, azzurro circuito #86A8D4; Barlow Condensed per i titoli, Inter per il testo.
-   LAYOUT: banda hero navy a tutta larghezza, poi passi numerati in una colonna calma, FAQ in fondo. */
+/* VOICE: sobria e pratica all'inizio, rigorosa da manuale tecnico nella seconda parte.
+   IDEA: il foglietto di istruzioni di un dispositivo, con in fondo la scheda tecnica per chi la vuole.
+   PICTURE: la carta NFC con lo sticker navy letta da un telefono; poi il campo magnetico tra due bobine e la memoria del chip.
+   COLOUR and TYPE: navy SIIAM #1B365D, bianco, azzurro circuito #86A8D4; Barlow Condensed titoli, Inter testo, JetBrains Mono per i byte.
+   LAYOUT: hero navy, passi numerati in colonna, poi banda navy che apre la parte tecnica, schede tecniche e codificatore. */
 :root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0E1B2E);--ink:light-dark(#14243D,#E8EEF6);--soft:light-dark(#4A5A70,#AFC0D6);--navy:#1B365D;--line:light-dark(#D9E0E9,#26405F);--panel:light-dark(#F2F5F9,#15263F);--sky:#86A8D4;--accent:light-dark(#1B365D,#A9C6EE)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:clamp(30px,5vw,40px)}h3{font-size:22px}
-p{margin:0 0 12px}a{color:var(--accent)}
-.band{padding:clamp(28px,4vw,56px) max(5vw,18px)}.wrap{max-width:760px;margin:0 auto}
+h2{font-size:clamp(30px,5vw,40px)}h3{font-size:23px;margin:28px 0 10px}
+p{margin:0 0 12px;text-wrap:pretty}a{color:var(--accent)}code,.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,56px) max(5vw,18px)}.wrap{max-width:780px;margin:0 auto}
 html{scroll-padding-top:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -49,15 +49,12 @@ html{scroll-padding-top:16px}
 <header class="band hero">
   <div class="wrap">
     <div>
-      <div class="brand">
-        <img src="data:image/png;base64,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" alt="" width="28" height="29">
-        SIIAM · 4° Annual Meeting · Genova, 11–12 dicembre 2026
-      </div>
+      <div class="brand"><img src="data:image/png;base64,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" alt="" width="28" height="29">SIIAM · 4° Annual Meeting · Genova, 11–12 dicembre 2026</div>
       <h1>I don't do paper.</h1>
-      <p class="lead">Prendi una carta NFC bianca, scrivici sopra un link che parla di te e usala come biglietto da visita: chi la avvicina al telefono ti trova in un secondo. Se ci riesci, al desk SIIAM ti aspetta un gadget.</p>
+      <p class="lead">Prendi una carta NFC bianca, scrivici sopra un link che parla di te e usala come biglietto da visita: chi la avvicina al telefono ti ritrova in un secondo. Se ci riesci, al desk SIIAM ti aspetta un gadget.</p>
       <ul class="facts"><li>Circa 10 minuti</li><li>App gratuita</li><li>iPhone e Android</li></ul>
       <nav class="links" aria-label="Sezioni">
-        <a href="#come-funziona">Come funziona</a><a href="#link">1 · Il link</a><a href="#scrivi">2 · Scrivi</a><a href="#prova">3 · Prova</a><a href="#gadget">4 · Gadget</a><a href="#problemi">Problemi</a>
+        <a href="#link">1 · Il link</a><a href="#scrivi">2 · Scrivi</a><a href="#prova">3 · Prova</a><a href="#gadget">4 · Gadget</a><a href="#problemi">Problemi</a><a href="#tecnica">Come funziona davvero</a>
       </nav>
     </div>
     <svg class="pic" viewBox="0 0 400 328" role="img" aria-label="Una carta NFC con lo sticker SIIAM e uno smartphone che la legge">
@@ -84,9 +81,7 @@ html{scroll-padding-top:16px}
         <rect x="284" y="159" width="42" height="4" rx="2" fill="#fff"/>
       </g>
       <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
-        <path class="wave" d="M262 176q-10 -10 -22 -8"/>
-        <path class="wave" d="M272 166q-16 -18 -38 -14"/>
-        <path class="wave" d="M282 156q-22 -26 -54 -20"/>
+        <path class="wave" d="M262 176q-10 -10 -22 -8"/><path class="wave" d="M272 166q-16 -18 -38 -14"/><path class="wave" d="M282 156q-22 -26 -54 -20"/>
       </g>
     </svg>
   </div>
@@ -105,15 +100,15 @@ html{scroll-padding-top:16px}
 </style>
 <section class="band" id="come-funziona">
   <div class="wrap">
-    <h2>Come funziona</h2>
+    <h2>In breve</h2>
     <div class="how">
-      <div><b>La carta contiene un link</b><span>Dentro c'è un chip NFC con antenna, senza batteria. Ci si può scrivere un indirizzo web.</span></div>
+      <div><b>La carta contiene un link</b><span>Dentro c'è un chip con un'antenna, senza batteria. Ci si scrive un indirizzo web.</span></div>
       <div><b>Il telefono lo legge</b><span>Chi avvicina lo smartphone alla carta vede comparire il link, senza installare nulla.</span></div>
       <div><b>Il link porta a te</b><span>Profilo LinkedIn, ORCID, la tua pagina o una scheda contatto da salvare in rubrica.</span></div>
     </div>
     <ul class="need">
       <li><strong>La carta</strong><span>Una carta NFC bianca dal desk SIIAM, più uno sticker per personalizzarla.</span></li>
-      <li><strong>Lo smartphone</strong><span>Android con NFC, oppure iPhone 7 o successivo (per leggere senza app serve un iPhone XS o successivo).</span></li>
+      <li><strong>Lo smartphone</strong><span>Android con NFC, oppure iPhone 7 o successivo per scrivere (per leggere senza app serve un iPhone XS o successivo).</span></li>
       <li><strong>L'app</strong><span><b>NFC Tools</b>, gratuita su App Store e Google Play. Serve solo a chi scrive la carta.</span></li>
     </ul>
   </div>
@@ -122,17 +117,18 @@ html{scroll-padding-top:16px}
 <style>
 .step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start}
 .num{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 26px/1 'Barlow Condensed',sans-serif}
+@media(max-width:520px){.step{grid-template-columns:1fr}.num{width:40px;height:40px;font-size:22px}}
 .alt{background:var(--panel)}
 .opts{display:grid;gap:14px;margin-top:18px}
 .opt{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:16px 18px}
-.opt h3{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.opt h3{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin:0 0 8px}
 .opt h3 small{font:500 13px Inter,sans-serif;color:var(--soft)}
 .opt p:last-child{margin-bottom:0}
 .note{font-size:14px;color:var(--soft)}
-.prompt{position:relative;margin:12px 0}
-.prompt pre{margin:0;background:#0F2340;color:#E8EEF6;border-radius:10px;padding:16px 16px 16px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.prompt{margin:12px 0}
+.prompt pre{margin:0;background:#0F2340;color:#E8EEF6;border-radius:10px;padding:16px;font:13px/1.55 'JetBrains Mono',ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .copy{display:inline-flex;align-items:center;gap:6px;margin-bottom:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:600 15px Inter,sans-serif;cursor:pointer}
-.copy:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.copy:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 details.more{margin-top:10px}
 details.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 ol.list{padding-left:1.3em;margin:8px 0 12px}ol.list li{margin-bottom:6px}
@@ -190,7 +186,7 @@ Includi sia il campo N sia il campo FN, usa codifica UTF-8 e terminazioni di rig
 6. Dammi l'URL finale. Non modificare altri repository.</pre>
             </div>
           </details>
-          <p class="note">Prima di scrivere la carta apri il link in Safari su un iPhone: deve comparire la scheda contatto. Ricorda che il file è pubblico: inserisci solo i dati che vuoi condividere.</p>
+          <p class="note">Prima di scrivere la carta apri il link in Safari su un iPhone: deve comparire la scheda contatto. Il file è pubblico: inserisci solo i dati che vuoi condividere.</p>
         </div>
       </div>
     </div>
@@ -209,7 +205,7 @@ Includi sia il campo N sia il campo FN, usa codifica UTF-8 e terminazioni di rig
         <li>Tocca <b>Scrivi</b> e appoggia la carta al telefono senza muoverla finché non compare la conferma.</li>
       </ol>
       <p class="note">Dove appoggiarla: su iPhone in alto sul retro, vicino alle fotocamere; su Android di solito al centro del retro. Se la carta contiene già qualcosa, prima usa Altro → Cancella tag.</p>
-      <p><b>Non scrivere la scheda contatto direttamente sul chip</b> (record "Contatto" o vCard): Android la legge, iPhone no. Scrivi sempre un link.</p>
+      <p><b>Non scrivere la scheda contatto direttamente sul chip</b> (record "Contatto" o vCard): Android la legge, iPhone no. Scrivi sempre un link. Il perché è spiegato <a href="#t-telefoni">più sotto</a>.</p>
     </div>
   </div>
 </section>
@@ -221,7 +217,7 @@ Includi sia il campo N sia il campo FN, usa codifica UTF-8 e terminazioni di rig
       <h2>Provala su due telefoni</h2>
       <p style="margin-top:12px">Chiedi a un collega con un sistema diverso dal tuo di avvicinare la carta.</p>
       <ul class="need" style="margin-top:12px">
-        <li><strong>iPhone</strong><span>Schermo acceso e sbloccato, nessuna app della fotocamera o di Wallet aperta. Compare una notifica in alto: toccala.</span></li>
+        <li><strong>iPhone</strong><span>Schermo acceso e sbloccato, fotocamera e Wallet chiusi. Compare una notifica in alto: toccala.</span></li>
         <li><strong>Android</strong><span>NFC attivo nelle impostazioni rapide. Il link si apre direttamente o con una notifica.</span></li>
       </ul>
       <p class="note" style="margin-top:14px">Quando tutto funziona puoi bloccarla (Altro → Blocca tag), così nessuno può sovrascriverla. È irreversibile: fallo solo se sei sicuro del link.</p>
@@ -234,29 +230,234 @@ Includi sia il campo N sia il campo FN, usa codifica UTF-8 e terminazioni di rig
     <div class="num" aria-hidden="true">4</div>
     <div>
       <h2>Personalizzala e ritira il gadget</h2>
-      <p style="margin-top:12px">Applica uno sticker SIIAM al centro della carta, premendo bene dal centro verso i bordi. Poi passa dal <b>desk SIIAM</b>: lo staff avvicina il telefono alla tua carta. Se si apre il tuo link, il gadget è tuo.</p>
+      <p style="margin-top:12px">Applica uno sticker SIIAM al centro della carta, premendo dal centro verso i bordi. Poi passa dal <b>desk SIIAM</b>: avviciniamo un telefono alla tua carta. Se si apre il tuo link, il gadget è tuo.</p>
     </div>
   </div>
 </section>
 
 <style>
 .faq details{border-top:1px solid var(--line);padding:4px 0}
-.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
-.faq summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .faq details p{color:var(--soft);font-size:15px}
-footer{background:#1B365D;color:#D6E0EE;font-size:14px}
-footer a{color:#fff}
 </style>
 <section class="band alt faq" id="problemi">
   <div class="wrap">
     <h2 style="margin-bottom:14px">Se qualcosa non va</h2>
-    <details><summary>L'iPhone non reagisce alla carta</summary><p>Controlla che sulla carta ci sia un solo record di tipo URL e non una scheda contatto o uno "Smart Poster". La lettura senza app richiede un iPhone XS o successivo, sbloccato, con la carta in alto sul retro.</p></details>
-    <details><summary>La scrittura non riesce</summary><p>Tieni la carta ferma per due o tre secondi nel punto giusto e togli eventuali cover spesse o con parti metalliche. Se la carta è stata bloccata in precedenza non si può più riscrivere: prendine un'altra.</p></details>
-    <details><summary>Android non legge</summary><p>Attiva l'NFC dalle impostazioni rapide. Su alcuni modelli la lettura funziona solo a schermo sbloccato.</p></details>
-    <details><summary>Voglio cambiare i dati in futuro</summary><p>Se il link porta a una pagina o a un file .vcf, aggiorna quelli: la carta non va riscritta. Se il link cambia, riscrivi la carta (solo se non l'hai bloccata).</p></details>
-    <details><summary>Lo sticker blocca il segnale?</summary><p>No, uno sticker di carta o vinile stampato non scherma l'antenna. Evita invece adesivi metallizzati o con lamina dorata o argentata.</p></details>
-    <details><summary>Che dati restano sulla carta?</summary><p>Solo il link che scrivi tu. Chi legge la carta non riceve altro e sul tuo telefono non resta nulla.</p></details>
+    <details><summary>L'iPhone non reagisce alla carta</summary><p>Controlla che sulla carta ci sia un solo record di tipo URL, non una scheda contatto né uno "Smart Poster". La lettura senza app richiede un iPhone XS o successivo, sbloccato, con la carta in alto sul retro.</p></details>
+    <details><summary>La scrittura non riesce</summary><p>Tieni la carta ferma per due o tre secondi nel punto giusto e togli cover spesse o con parti metalliche. Se la carta è stata bloccata non si può più riscrivere: prendine un'altra.</p></details>
+    <details><summary>Android non legge</summary><p>Attiva l'NFC dalle impostazioni rapide. Su molti modelli la lettura funziona solo a schermo sbloccato.</p></details>
+    <details><summary>Voglio cambiare i dati in futuro</summary><p>Se il link porta a una pagina o a un file .vcf, aggiorna quelli: la carta non va riscritta. Se cambia il link, riscrivi la carta (se non l'hai bloccata).</p></details>
+    <details><summary>Lo sticker blocca il segnale?</summary><p>No, uno sticker di carta o vinile stampato non scherma l'antenna. Evita adesivi metallizzati o con lamina dorata o argentata.</p></details>
+    <details><summary>Che dati restano sulla carta?</summary><p>Il link che scrivi tu, più un numero di serie del chip. Chi legge la carta non riceve altro e sul tuo telefono non resta nulla.</p></details>
+  </div>
+</section>
+
+<style>
+.techhead{background:#0F2340;color:#fff}
+.techhead h2{font-size:clamp(34px,6vw,50px)}
+.techhead p{color:#C9D6E8;max-width:40em;margin-top:14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px}
+.toc a{color:#fff;text-underline-offset:3px}
+.fig{margin:18px 0 8px;background:var(--panel);border-radius:14px;padding:12px}
+.fig svg{width:100%;height:auto;display:block}
+.mm{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;font-size:14px}.mm li{display:flex;gap:10px;align-items:baseline}.mm b{width:12px;height:12px;border-radius:3px;flex:none;transform:translateY(1px)}
+.cap{font-size:14px;color:var(--soft);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td.r{text-align:right;white-space:nowrap}
+table:not(.stack) td:first-child{color:var(--soft);width:42%}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft);font-size:13px}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0;font-weight:600}.stack td:first-child::before{display:none}}
+</style>
+<section class="band techhead" id="tecnica">
+  <div class="wrap">
+    <h2>Come funziona davvero</h2>
+    <p>Per chi vuole sapere che cosa succede nei pochi millisecondi tra la carta e il telefono: fisica, standard, memoria del chip, formato dei dati e sicurezza. Non serve per partecipare.</p>
+    <nav class="toc" aria-label="Parte tecnica">
+      <a href="#t-fisica">Fisica</a><a href="#t-standard">Standard</a><a href="#t-chip">Il chip</a><a href="#t-ndef">I byte del link</a><a href="#t-telefoni">iPhone e Android</a><a href="#t-sicurezza">Sicurezza</a><a href="#t-fonti">Fonti</a>
+    </nav>
+  </div>
+</section>
+
+<section class="band" id="t-fisica">
+  <div class="wrap">
+    <h2>Energia e dati dallo stesso campo</h2>
+    <p style="margin-top:12px">La carta non ha batteria. Il telefono genera un campo magnetico alternato a <b>13,56 MHz</b> con una bobina; la carta ne ha un'altra, stampata lungo il bordo. Le due bobine si comportano come gli avvolgimenti di un trasformatore senza nucleo: il campo induce nella carta una tensione sufficiente ad alimentare il chip.</p>
+    <div class="fig">
+      <svg viewBox="0 0 640 250" role="img" aria-label="Accoppiamento induttivo tra la bobina del telefono e quella della carta">
+        <g fill="none" stroke="var(--sky)" stroke-width="1.6" opacity=".9">
+          <path d="M150 125 C 230 20, 410 20, 490 125"/><path d="M150 125 C 230 60, 410 60, 490 125"/>
+          <path d="M150 125 C 230 230, 410 230, 490 125"/><path d="M150 125 C 230 190, 410 190, 490 125"/>
+        </g>
+        <rect x="60" y="45" width="70" height="160" rx="12" fill="#1B365D"/>
+        <g fill="none" stroke="#fff" stroke-width="2"><rect x="76" y="80" width="38" height="90" rx="6"/><rect x="84" y="90" width="22" height="70" rx="4"/></g>
+        <rect x="510" y="45" width="70" height="160" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+        <g fill="none" stroke="#1B365D" stroke-width="2"><rect x="520" y="55" width="50" height="140" rx="6"/><rect x="527" y="62" width="36" height="126" rx="5"/></g>
+        <rect x="538" y="112" width="14" height="26" rx="2" fill="#1B365D"/>
+        <g font-family="Inter, sans-serif" font-size="22" font-weight="600" fill="currentColor">
+          <text x="95" y="236" text-anchor="middle">Telefono</text>
+          <text x="545" y="236" text-anchor="middle">Carta</text>
+          <text x="320" y="132" text-anchor="middle">13,56 MHz</text>
+        </g>
+      </svg>
+    </div>
+    <p class="cap">Verso la carta viaggiano energia e comandi; la risposta torna per modulazione di carico. Schema non in scala. La bobina del telefono è in alto sul retro negli iPhone, di solito al centro negli Android.</p>
+    <p>Per rispondere, il chip non trasmette nulla: varia il carico della propria antenna al ritmo dei bit. Il telefono "sente" queste variazioni nel campo che lui stesso genera. È la <b>modulazione di carico</b>, lo stesso principio delle carte contactless e dei badge aziendali.</p>
+    <p>Il campo di una bobina piccola decade molto rapidamente con la distanza, per questo la lettura avviene a pochi centimetri. Il datasheet del chip indica fino a 100 mm con lettori dedicati; con un telefono contano soprattutto 1–4 cm. Il metallo vicino all'antenna assorbe energia e sposta la frequenza di risonanza: è il motivo per cui sticker metallizzati e cover con lamine riducono o impediscono la lettura.</p>
+  </div>
+</section>
+
+<section class="band alt" id="t-standard">
+  <div class="wrap">
+    <h2>Gli standard, livello per livello</h2>
+    <p style="margin-top:12px">Ogni livello si appoggia a quello sotto. Leggendo la tabella dal basso si va dalle onde radio al link che si apre.</p>
+    <table class="stack">
+      <thead><tr><th>Livello</th><th>Standard</th><th>Cosa definisce</th></tr></thead>
+      <tbody>
+        <tr><td>Contenuto</td><td>NFC Forum URI Record Type Definition</td><td>Come si scrive un indirizzo web in un record, con un byte che abbrevia il prefisso</td></tr>
+        <tr><td>Formato dati</td><td>NDEF (NFC Data Exchange Format)</td><td>Messaggi composti da uno o più record, ciascuno con tipo e contenuto</td></tr>
+        <tr><td>Tipo di tag</td><td>NFC Forum Type 2 Tag</td><td>Memoria a pagine da 4 byte, comandi READ e WRITE, area dati NDEF</td></tr>
+        <tr><td>Anticollisione</td><td>ISO/IEC 14443-3 tipo A</td><td>Come il telefono individua una carta tra più presenti, tramite il numero di serie (UID)</td></tr>
+        <tr><td>Radio</td><td>ISO/IEC 14443-2 tipo A</td><td>Portante a 13,56 MHz, modulazione e codifica dei bit, 106 kbit/s</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Le stesse basi radio sono usate da carte di pagamento contactless e passaporti elettronici, che però aggiungono crittografia e protocolli di livello superiore diversi.</p>
+  </div>
+</section>
+
+<section class="band" id="t-chip">
+  <div class="wrap">
+    <h2>Il chip della tua carta</h2>
+    <p style="margin-top:12px">Le carte SIIAM sono lette da NFC Tools come <b>NTAG215</b>, un chip della famiglia NXP NTAG21x (tipo di tag ISO 14443-3A, tecnologie NfcA, MifareUltralight e Ndef). Questi sono i valori del datasheet NXP:</p>
+    <table>
+      <thead><tr><th>Parametro</th><th>Valore</th></tr></thead>
+      <tbody>
+        <tr><td>Frequenza</td><td>13,56 MHz</td></tr>
+        <tr><td>Velocità</td><td>106 kbit/s</td></tr>
+        <tr><td>Memoria totale</td><td>540 byte, in 135 pagine da 4 byte</td></tr>
+        <tr><td>Memoria utente</td><td>504 byte, pagine 04h–81h</td></tr>
+        <tr><td>Numero di serie</td><td>UID da 7 byte, scritto in fabbrica</td></tr>
+        <tr><td>Riscritture</td><td>100.000 cicli</td></tr>
+        <tr><td>Conservazione dati</td><td>10 anni</td></tr>
+        <tr><td>Protezione</td><td>Password a 32 bit opzionale; blocco permanente in sola lettura</td></tr>
+        <tr><td>Autenticità</td><td>Firma di originalità ECC da 32 byte (ECDSA, curva secp128r1)</td></tr>
+      </tbody>
+    </table>
+    <h3>Mappa della memoria</h3>
+    <div class="fig">
+      <svg viewBox="0 0 640 44" role="img" aria-label="Mappa della memoria NTAG215: 135 pagine, di cui 126 per i dati utente">
+        <rect x="0" y="0" width="14" height="44" fill="#4A5A70"/><rect x="14" y="0" width="5" height="44" fill="#86A8D4"/>
+        <rect x="19" y="0" width="597" height="44" fill="#1B365D"/><rect x="616" y="0" width="5" height="44" fill="#E7B04B"/><rect x="621" y="0" width="19" height="44" fill="#9AA5B4"/>
+      </svg>
+      <ul class="mm">
+        <li><b style="background:#4A5A70"></b><span><code>00h–02h</code> UID e byte di lock statici</span></li>
+        <li><b style="background:#86A8D4"></b><span><code>03h</code> Capability Container</span></li>
+        <li><b style="background:#1B365D"></b><span><code>04h–81h</code> memoria utente: 126 pagine, 504 byte</span></li>
+        <li><b style="background:#E7B04B"></b><span><code>82h</code> byte di lock dinamici</span></li>
+        <li><b style="background:#9AA5B4"></b><span><code>83h–86h</code> configurazione, password (PWD) e conferma (PACK)</span></li>
+      </ul>
+    </div>
+    <p>La pagina 03h è il <b>Capability Container</b>: alla consegna vale <code>E1 10 3E 00</code>. <code>E1</code> dice "qui c'è NDEF", <code>10</code> è la versione 1.0 della specifica, <code>3E</code> moltiplicato per 8 dà 496 byte disponibili per i dati NDEF, <code>00</code> significa lettura e scrittura libere. Il blocco permanente porta quest'ultimo byte a <code>0F</code> e imposta i bit di lock: da lì la carta è di sola lettura per sempre.</p>
+  </div>
+</section>
+
+<style>
+.enc{border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;background:var(--bg)}
+.enc label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.enc input{width:100%;font:16px 'JetBrains Mono',ui-monospace,monospace;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);min-height:48px}
+.meter{height:10px;border-radius:999px;background:var(--panel);margin:12px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--navy)}
+:root[data-theme=dark] .meter i{background:var(--sky)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .meter i{background:var(--sky)}}
+.pages{font:13px/1.9 'JetBrains Mono',ui-monospace,monospace;margin-top:12px}
+.pages .row{display:flex;gap:10px;white-space:nowrap}
+.pages .ad{color:var(--soft);width:3.2em;flex:none}
+.pages b{font-weight:600;padding:1px 4px;border-radius:4px}
+.k-tlv{background:#D6E0EE;color:#14243D}.k-hdr{background:#1B365D;color:#fff}.k-len{background:#86A8D4;color:#0F2340}.k-type{background:#E7B04B;color:#14243D}.k-pre{background:#C1E1C1;color:#14243D}.k-uri{background:transparent;color:inherit}.k-end{background:#9AA5B4;color:#14243D}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;margin-top:10px}
+.legend span b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style>
+<section class="band alt" id="t-ndef">
+  <div class="wrap">
+    <h2>I byte del tuo link</h2>
+    <p style="margin-top:12px">Sulla carta il link non è scritto così com'è. NFC Tools lo impacchetta in un <b>record NDEF di tipo URI</b>, dentro un contenitore TLV. Il prefisso <code>https://</code> diventa un solo byte (<code>04</code>), per risparmiare spazio. Scrivi un indirizzo e guarda cosa finisce nella memoria, a partire dalla pagina 04h.</p>
+    <div class="enc">
+      <label for="u">Il tuo link</label>
+      <input id="u" type="text" value="https://fraba94.github.io/francesco-baglivo.vcf" autocomplete="off" spellcheck="false" inputmode="url">
+      <div class="meter" aria-hidden="true"><i id="bar" style="width:0%"></i></div>
+      <div class="note" id="sum" aria-live="polite"></div>
+      <div class="pages scroll" id="dump"></div>
+      <div class="legend">
+        <span><b class="k-tlv"></b>TLV NDEF (03, lunghezza)</span><span><b class="k-hdr"></b>Intestazione record</span><span><b class="k-len"></b>Lunghezze</span><span><b class="k-type"></b>Tipo "U"</span><span><b class="k-pre"></b>Codice prefisso</span><span><b class="k-end"></b>Terminatore FE</span>
+      </div>
+    </div>
+    <table class="stack">
+      <thead><tr><th>Byte</th><th>Valore</th><th>Significato</th></tr></thead>
+      <tbody>
+        <tr><td>TLV</td><td><code>03 nn</code></td><td>Inizia un messaggio NDEF lungo nn byte (oltre 254 byte: <code>03 FF nn nn</code>)</td></tr>
+        <tr><td>Intestazione</td><td><code>D1</code></td><td>Bit MB e ME (primo e ultimo record), SR (record corto), TNF = 1 (tipo "well-known")</td></tr>
+        <tr><td>Lunghezze</td><td><code>01 nn</code></td><td>Il tipo è lungo 1 byte; il contenuto nn byte</td></tr>
+        <tr><td>Tipo</td><td><code>55</code></td><td>La lettera "U": record URI</td></tr>
+        <tr><td>Prefisso</td><td><code>04</code></td><td>https:// (01 = http://www., 02 = https://www., 03 = http://)</td></tr>
+        <tr><td>Indirizzo</td><td>UTF-8</td><td>Il resto del link, carattere per carattere</td></tr>
+        <tr><td>Fine</td><td><code>FE</code></td><td>Terminatore TLV: dopo non c'è altro</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Una scheda contatto scritta direttamente sul chip usa invece un record con TNF = 2 e tipo MIME <code>text/vcard</code>: con nome, ruolo, email e telefono occupa facilmente 150–300 byte.</p>
+  </div>
+</section>
+
+<section class="band" id="t-telefoni">
+  <div class="wrap">
+    <h2>Perché iPhone e Android si comportano diversamente</h2>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Aspetto</th><th>iPhone</th><th>Android</th></tr></thead>
+      <tbody>
+        <tr><td>Lettura senza app</td><td>Da iPhone XS, con "background tag reading"</td><td>Da sempre, con il sistema di tag dispatch</td></tr>
+        <tr><td>Cosa riconosce</td><td>Solo record URI (link web e alcuni schemi come tel: e mailto:); se ce ne sono più, il primo</td><td>URI, testo, vCard, Android Application Record e altri tipi MIME</td></tr>
+        <tr><td>Quando legge</td><td>Telefono in uso, sbloccato almeno una volta; non con fotocamera, Wallet o Apple Pay attivi</td><td>Schermo acceso, di norma sbloccato, NFC attivo</td></tr>
+        <tr><td>Risultato</td><td>Notifica in alto, che apre Safari o l'app collegata al link</td><td>Apertura diretta del browser o scelta dell'app</td></tr>
+        <tr><td>Scrittura</td><td>Con app, da iPhone 7 e iOS 13</td><td>Con app, su qualsiasi telefono con NFC</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Per questo la soluzione universale è un link: entrambi lo aprono senza app. Se il link porta a un file <code>.vcf</code> servito in HTTPS con tipo <code>text/vcard</code>, Safari e Chrome lo passano alla rubrica.</p>
+    <p class="note">Un link a LinkedIn è un "universal link" su iPhone e un "app link" su Android: se l'app è installata si apre direttamente il profilo.</p>
+  </div>
+</section>
+
+<section class="band alt" id="t-sicurezza">
+  <div class="wrap">
+    <h2>Sicurezza e privacy</h2>
+    <ul class="need" style="margin-top:16px">
+      <li><strong>Niente cifratura</strong><span>Il contenuto NDEF è in chiaro: chiunque avvicini un lettore legge il link. Su una carta da visita è voluto; per lo stesso motivo non scriverci dati che non metteresti su un biglietto di carta.</span></li>
+      <li><strong>Numero di serie</strong><span>L'UID da 7 byte è leggibile da chiunque e non cambia: identifica la carta, non chi la porta.</span></li>
+      <li><strong>Sovrascrittura</strong><span>Una carta non protetta può essere riscritta da chiunque la tenga vicino al telefono per un paio di secondi. Il blocco permanente lo impedisce per sempre; in alternativa NFC Tools può impostare la password a 32 bit del chip, che protegge la scrittura lasciando libera la lettura.</span></li>
+      <li><strong>Distanza</strong><span>Con un telefono servono pochi centimetri. Lettori con antenne grandi arrivano più lontano, ma per una carta che contiene un link pubblico il rischio è trascurabile.</span></li>
+      <li><strong>Originalità</strong><span>I chip NXP contengono una firma ECC verificabile. Se NFC Tools mostra "Firma: invalido" il chip è un compatibile non NXP: funziona per questo uso, ma non va usato dove serve autenticità.</span></li>
+      <li><strong>Il link stesso</strong><span>Il rischio vero è a valle: un link può portare ovunque. Prima di aprire il link di una carta sconosciuta, guarda il dominio mostrato nella notifica.</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.refs{padding-left:1.2em;margin:14px 0 0}.refs li{margin-bottom:8px}
+footer{background:#1B365D;color:#D6E0EE;font-size:14px}
+footer a{color:#fff}
+</style>
+<section class="band" id="t-fonti">
+  <div class="wrap">
+    <h2>Fonti</h2>
+    <ol class="refs">
+      <li><a href="https://www.nxp.com/docs/en/data-sheet/NTAG213_215_216.pdf">NXP, NTAG213/215/216 – NFC Forum Type 2 Tag compliant IC</a>, datasheet.</li>
+      <li><a href="https://developer.apple.com/documentation/corenfc/adding-support-for-background-tag-reading">Apple, Adding Support for Background Tag Reading</a>, documentazione Core NFC.</li>
+      <li><a href="https://developer.android.com/develop/connectivity/nfc/nfc">Android Developers, NFC basics</a>.</li>
+      <li><a href="https://nfc-forum.org/">NFC Forum</a>: specifiche NDEF, URI RTD e Type 2 Tag.</li>
+      <li>ISO/IEC 14443-2 e 14443-3, carte di prossimità: interfaccia radio e anticollisione.</li>
+    </ol>
   </div>
 </section>
 
@@ -266,19 +467,56 @@ footer a{color:#fff}
 
 <script>
 {
+  document.querySelectorAll('table.stack').forEach(function(t){
+    var h = Array.from(t.rows[0].cells).map(function(c){ return c.textContent; });
+    Array.from(t.tBodies[0].rows).forEach(function(r){ Array.from(r.cells).forEach(function(c, i){ c.dataset.l = h[i] || ''; }); });
+  });
   document.querySelectorAll('.copy').forEach(function(b){
     b.addEventListener('click', function(){
-      var el = document.getElementById(b.dataset.copy);
-      var txt = el.textContent;
-      var done = function(){ var o=b.textContent; b.textContent='Copiato'; setTimeout(function(){ b.textContent=o; }, 1800); };
+      var el = document.getElementById(b.dataset.copy), txt = el.textContent, orig = 'Copia il prompt';
+      var done = function(){ b.textContent = 'Copiato'; setTimeout(function(){ b.textContent = orig; }, 1800); };
       var fallback = function(){
         var r = document.createRange(); r.selectNodeContents(el);
         var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-        b.textContent = 'Testo selezionato: copialo'; setTimeout(function(){ b.textContent='Copia il prompt'; }, 2500);
+        b.textContent = 'Testo selezionato: copialo'; setTimeout(function(){ b.textContent = orig; }, 2500);
       };
       try { navigator.clipboard.writeText(txt).then(done, fallback); } catch(e){ fallback(); }
     });
   });
+
+  var PRE = [['https://www.',2],['http://www.',1],['https://',4],['http://',3],['mailto:',6],['tel:',5]];
+  var CAP = 496;
+  var inp = document.getElementById('u'), dump = document.getElementById('dump'), sum = document.getElementById('sum'), bar = document.getElementById('bar');
+  function hex(n){ return (n < 16 ? '0' : '') + n.toString(16).toUpperCase(); }
+  function encode(url){
+    var code = 0, rest = url;
+    for (var i = 0; i < PRE.length; i++){ if (url.toLowerCase().indexOf(PRE[i][0]) === 0){ code = PRE[i][1]; rest = url.slice(PRE[i][0].length); break; } }
+    var uri = Array.from(new TextEncoder().encode(rest));
+    var plen = 1 + uri.length, out = [];
+    var rec = [];
+    if (plen <= 255){ rec.push(['hdr',0xD1],['len',0x01],['len',plen]); }
+    else { rec.push(['hdr',0xC1],['len',0x01],['len',(plen>>>24)&255],['len',(plen>>>16)&255],['len',(plen>>>8)&255],['len',plen&255]); }
+    rec.push(['type',0x55],['pre',code]);
+    uri.forEach(function(b){ rec.push(['uri',b]); });
+    var L = rec.length;
+    if (L < 255) out.push(['tlv',0x03],['tlv',L]); else out.push(['tlv',0x03],['tlv',0xFF],['tlv',(L>>8)&255],['tlv',L&255]);
+    out = out.concat(rec); out.push(['end',0xFE]);
+    return { bytes: out, code: code, rec: L };
+  }
+  function render(){
+    var r = encode(inp.value.trim()), n = r.bytes.length;
+    var pct = Math.min(100, n / CAP * 100);
+    bar.style.width = pct.toFixed(1) + '%';
+    sum.textContent = n + ' byte su ' + CAP + ' disponibili per NDEF (' + pct.toFixed(1).replace('.', ',') + '%), ' + Math.ceil(n / 4) + ' pagine da 4 byte.' + (r.code === 0 ? ' Nessun prefisso abbreviabile: codice 00.' : '') + (n > CAP ? ' Troppo lungo per questa carta.' : '');
+    var rows = [];
+    for (var p = 0; p * 4 < n; p++){
+      var cells = r.bytes.slice(p * 4, p * 4 + 4).map(function(b){ return '<b class="k-' + b[0] + '">' + hex(b[1]) + '</b>'; }).join(' ');
+      rows.push('<div class="row"><span class="ad">' + hex(4 + p) + 'h</span><span>' + cells + '</span></div>');
+    }
+    dump.innerHTML = rows.join('');
+  }
+  inp.addEventListener('input', render);
+  render();
 }
 </script>
 </body>
